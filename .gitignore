@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+*.pyc
+data/
+models/
+cle_usb/
+transcription/

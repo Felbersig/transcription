@@ -1,0 +1,175 @@
+:root {
+  --fond: #f6f5f2;
+  --carte: #ffffff;
+  --texte: #1d1d1f;
+  --doux: #6b6b70;
+  --ligne: #e3e1dc;
+  --accent: #2f5bd3;
+  --accent-texte: #ffffff;
+  --danger: #c0392b;
+  --surligne: #ffe58a;
+  --survol: #eef2fc;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --fond: #17181a;
+    --carte: #212225;
+    --texte: #ececec;
+    --doux: #9a9aa0;
+    --ligne: #34363a;
+    --accent: #6c8ff0;
+    --accent-texte: #0d1020;
+    --danger: #e0685a;
+    --surligne: #5b4a0e;
+    --survol: #2a3040;
+  }
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--fond);
+  color: var(--texte);
+  font: 16px/1.5 system-ui, "Segoe UI", sans-serif;
+}
+[hidden] { display: none !important; }
+
+header { background: var(--carte); border-bottom: 1px solid var(--ligne); position: sticky; top: 0; z-index: 5; }
+.barre-haut { max-width: 860px; margin: 0 auto; padding: 0 20px; display: flex; align-items: center; gap: 24px; height: 56px; }
+.logo { font-weight: 700; }
+nav { display: flex; gap: 4px; }
+nav a { color: var(--doux); text-decoration: none; padding: 8px 14px; border-radius: 8px; }
+nav a:hover { background: var(--survol); }
+nav a.actif { color: var(--texte); background: var(--survol); font-weight: 600; }
+
+main { max-width: 860px; margin: 0 auto; padding: 28px 20px 120px; }
+h1 { font-size: 24px; margin: 0 0 20px; overflow-wrap: anywhere; }
+
+input[type=url] {
+  width: 100%; padding: 14px 16px; font: inherit; color: inherit;
+  background: var(--carte); border: 1px solid var(--ligne); border-radius: 10px;
+}
+input[type=url]:focus { outline: 2px solid var(--accent); border-color: transparent; }
+.ou { text-align: center; color: var(--doux); margin: 14px 0; }
+.zone {
+  display: block; padding: 40px 20px; text-align: center; color: var(--doux); cursor: pointer;
+  background: var(--carte); border: 2px dashed var(--ligne); border-radius: 12px; overflow-wrap: anywhere;
+}
+.zone:hover, .zone.survol { border-color: var(--accent); color: var(--texte); }
+.zone.choisi { border-style: solid; border-color: var(--accent); color: var(--texte); font-weight: 600; }
+
+button {
+  font: inherit; padding: 9px 16px; border-radius: 8px; cursor: pointer;
+  border: 1px solid var(--ligne); background: var(--carte); color: var(--texte);
+}
+button:hover { background: var(--survol); }
+button:disabled { opacity: .5; cursor: default; }
+button.primaire { background: var(--accent); border-color: var(--accent); color: var(--accent-texte); font-weight: 600; }
+button.primaire:hover { filter: brightness(1.08); }
+button.danger { color: var(--danger); }
+button.large { width: 100%; margin-top: 20px; padding: 14px; font-size: 17px; }
+
+progress { width: 100%; height: 8px; accent-color: var(--accent); }
+.envoi { margin-top: 14px; color: var(--doux); font-size: 14px; }
+.msg { color: var(--danger); min-height: 1.5em; }
+.alerte { background: var(--danger); color: #fff; text-align: center; padding: 10px; }
+
+.items { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+.items a {
+  display: flex; justify-content: space-between; align-items: center; gap: 16px;
+  padding: 14px 16px; background: var(--carte); border: 1px solid var(--ligne); border-radius: 10px;
+  color: inherit; text-decoration: none;
+}
+.items a:hover { border-color: var(--accent); }
+.items .nom { font-weight: 600; overflow-wrap: anywhere; }
+.items .date { color: var(--doux); font-size: 13px; }
+.etat { font-size: 13px; color: var(--doux); white-space: nowrap; }
+.etat.en-cours { color: var(--accent); font-weight: 600; }
+.etat.error { color: var(--danger); white-space: normal; text-align: right; }
+.vide { color: var(--doux); }
+
+.retour { color: var(--doux); text-decoration: none; font-size: 14px; display: inline-block; margin-bottom: 10px; }
+.retour:hover { color: var(--texte); }
+.infos { color: var(--doux); margin: -12px 0 12px; font-size: 14px; }
+#barre { margin-bottom: 12px; }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+.menu { position: relative; }
+.formats {
+  position: absolute; top: calc(100% + 6px); left: 0; z-index: 3; min-width: 220px;
+  background: var(--carte); border: 1px solid var(--ligne); border-radius: 10px; padding: 6px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .15);
+}
+.formats a { display: block; padding: 10px 12px; border-radius: 6px; color: inherit; text-decoration: none; cursor: pointer; }
+.formats a:hover { background: var(--survol); }
+.astuce { color: var(--doux); font-size: 14px; margin: 0 0 8px; }
+
+.texte {
+  background: var(--carte); border: 1px solid var(--ligne); border-radius: 12px;
+  padding: 28px 32px; font-size: 18px; line-height: 1.75; min-height: 120px;
+}
+.texte:empty::before { content: "Le texte apparaîtra ici au fur et à mesure…"; color: var(--doux); }
+.texte p { margin: 0 0 1.1em; }
+.texte .h { display: block; font-size: 12px; color: var(--doux); font-variant-numeric: tabular-nums; margin-bottom: 2px; }
+.texte.cliquable span[data-s] { cursor: pointer; border-radius: 3px; }
+.texte.cliquable span[data-s]:hover { background: var(--survol); }
+.texte .on { background: var(--surligne); }
+
+#lecteur { position: sticky; bottom: 16px; width: 100%; margin-top: 16px; }
+
+button.icone { display: inline-flex; align-items: center; gap: 6px; }
+.outils {
+  position: sticky; top: 60px; z-index: 4; display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
+  background: var(--carte); border: 1px solid var(--accent); border-radius: 10px; padding: 8px; margin-bottom: 12px;
+}
+.outils .espace { flex: 1; }
+.remplacer { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; width: 100%; padding-top: 8px; border-top: 1px solid var(--ligne); }
+.remplacer input {
+  flex: 1; min-width: 140px; padding: 8px 10px; font: inherit; color: inherit;
+  background: var(--fond); border: 1px solid var(--ligne); border-radius: 8px;
+}
+.remplacer input:focus { outline: 2px solid var(--accent); border-color: transparent; }
+.remplacer > span:not(.sauve) { color: var(--doux); }
+
+/* Écran large : la barre d'édition devient une colonne fixe à droite du texte */
+@media (min-width: 1320px) {
+  .outils {
+    position: fixed; top: 80px; left: calc(50% + 440px); width: 220px; max-height: calc(100vh - 100px); overflow-y: auto;
+    flex-direction: column; align-items: stretch; margin: 0;
+  }
+  .outils .espace { display: none; }
+  .outils #sauve, .outils #original, .outils #fini { order: 2; }
+  .outils .sauve { text-align: center; }
+  .remplacer { flex-direction: column; align-items: stretch; }
+  .remplacer input { min-width: 0; }
+  .remplacer > span:not(.sauve) { display: none; }
+}
+.outils .marque { background: #ffe58a; color: #1d1d1f; padding: 0 4px; border-radius: 3px; }
+.sauve { color: var(--doux); font-size: 13px; }
+.texte.edition { outline: 2px solid var(--accent); outline-offset: 2px; cursor: text; }
+.texte.edition:focus { outline-color: var(--accent); }
+.texte [style*="background-color"] { color: #1d1d1f; }
+
+.logo { display: inline-flex; align-items: center; gap: 8px; }
+.logo img { width: 22px; height: 22px; border-radius: 5px; }
+button.actif { background: var(--survol); border-color: var(--accent); color: var(--accent); font-weight: 700; }
+.texte.analyse .pn, .astuce .pn { background: rgba(46, 160, 67, .25); border-radius: 3px; }
+.texte.analyse .doute, .astuce .doute { background: rgba(220, 50, 47, .28); border-radius: 3px; }
+.astuce .pn, .astuce .doute { padding: 0 4px; }
+.texte .on { background: var(--surligne); }
+
+@media print {
+  header, .alerte, .retour, .infos, #barre, .actions, .outils, .astuce, #lecteur { display: none !important; }
+  body, .texte { background: #fff !important; color: #000 !important; }
+  main { max-width: none; padding: 0; }
+  h1 { font-size: 18pt; }
+  .texte { border: 0; padding: 0; font-size: 12pt; line-height: 1.6; outline: 0 !important; }
+  .texte .on, .texte.analyse .pn, .texte.analyse .doute { background: none; }
+  .texte .h { color: #777; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+
+@media (max-width: 600px) {
+  .barre-haut { gap: 12px; }
+  .logo { display: none; }
+  .texte { padding: 18px; font-size: 17px; }
+}

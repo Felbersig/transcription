@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Transcription</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header>
+  <div class="barre-haut">
+    <span class="logo">Transcription</span>
+    <nav>
+      <a href="#nouvelle" data-tab="nouvelle">Nouvelle</a>
+      <a href="#liste" data-tab="liste">Mes transcriptions</a>
+    </nav>
+  </div>
+</header>
+
+<div id="hors-ligne" class="alerte" hidden>L'application est fermée. Relance-la avec l'icône « Transcription » du bureau.</div>
+
+<main>
+  <section id="nouvelle" hidden>
+    <h1>Nouvelle transcription</h1>
+    <input id="lien" type="url" placeholder="Coller un lien Facebook, YouTube…" autocomplete="off">
+    <div class="ou">ou</div>
+    <label id="zone" class="zone">
+      <input id="fichier" type="file" accept="audio/*,video/*" hidden>
+      <span id="zone-texte">Glisser un fichier audio ou vidéo ici, ou cliquer pour choisir</span>
+    </label>
+    <button id="go" class="primaire large">Transcrire</button>
+    <div id="envoi" class="envoi" hidden>
+      <progress id="envoi-barre" max="1" value="0"></progress>
+      <span>Envoi du fichier…</span>
+    </div>
+    <p id="msg" class="msg"></p>
+  </section>
+
+  <section id="liste" hidden>
+    <h1>Mes transcriptions</h1>
+    <ul id="items" class="items"></ul>
+    <p id="vide" class="vide" hidden>Aucune transcription pour l'instant.</p>
+  </section>
+
+  <section id="vue" hidden>
+    <a href="#liste" class="retour">← Mes transcriptions</a>
+    <h1 id="titre"></h1>
+    <p id="infos" class="infos"></p>
+    <progress id="barre" max="1" value="0" hidden></progress>
+    <div class="actions">
+      <div class="menu">
+        <button id="dl" class="primaire">Télécharger ▾</button>
+        <div id="formats" class="formats" hidden>
+          <a data-fmt="txt" download>Texte</a>
+          <a data-fmt="horaires" download>Texte avec horaires</a>
+          <a data-fmt="srt" download>Sous-titres (.srt)</a>
+          <a id="pdf">PDF</a>
+        </div>
+      </div>
+      <button id="edit" class="icone" title="Modifier le texte" hidden>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+        Modifier
+      </button>
+      <button id="analyse" class="icone" title="Noms propres en vert, fautes probables en rouge" hidden>(!)</button>
+      <button id="pause" hidden>Pause</button>
+      <button id="annuler" class="danger" hidden>Annuler</button>
+      <button id="suppr-audio">Supprimer l'audio</button>
+      <button id="suppr" class="danger">Supprimer</button>
+    </div>
+    <div id="outils" class="outils" hidden>
+      <button data-cmd="bold" title="Gras (Ctrl+B)"><b>G</b></button>
+      <button data-cmd="underline" title="Souligner (Ctrl+U)"><u>S</u></button>
+      <button data-cmd="hilite" title="Surligner"><span class="marque">Surligner</span></button>
+      <button data-cmd="removeFormat" title="Enlever gras, soulignement et surlignage">Effacer la mise en forme</button>
+      <button id="ecoute" title="Activer puis cliquer sur un mot : lit de 2 mots avant à 2 mots après">▶ Écouter</button>
+      <span class="espace"></span>
+      <span id="sauve" class="sauve"></span>
+      <button id="original" class="danger" title="Annuler toutes les modifications">Rétablir l'original</button>
+      <button id="fini" class="primaire">✓ Terminé</button>
+      <div class="remplacer">
+        <input id="cherche" placeholder="Remplacer…" autocomplete="off">
+        <span>→</span>
+        <input id="par" placeholder="par…" autocomplete="off">
+        <button id="remplacer">Tout remplacer</button>
+        <span id="remplaces" class="sauve"></span>
+      </div>
+    </div>
+    <p class="astuce"><span id="astuce" hidden>Clique sur un mot pour l'écouter.</span> <span id="legende" hidden><span class="pn">vert</span> noms propres · <span class="doute">rouge</span> à vérifier</span></p>
+    <article id="texte" class="texte"></article>
+    <audio id="lecteur" controls preload="metadata" hidden></audio>
+  </section>
+</main>
+<script src="/static/app.js"></script>
+</body>
+</html>
